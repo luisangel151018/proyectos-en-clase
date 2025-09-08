@@ -11,7 +11,7 @@ namespace proyecto_7
         static void Main(string[] args)
         {
             int edad, servicio;
-            double pagmen, desc, monpag, incre=0;
+            double pagmen, desc=0, monpag, incre=0;
             Console.WriteLine("ingrese su edad: ");
             edad = int.Parse(Console.ReadLine());
             Console.WriteLine("ingrese su pago mensual: ");
@@ -27,10 +27,13 @@ namespace proyecto_7
                 default:
                     Console.WriteLine("ingrese una opcion valida");break;
             }
-            if (edad > 60)
-                desc = pagmen - (pagmen + incre);
-            monpag = pagmen + incre - desc;
-            Console.WriteLine("incremento: " + incre + "\nmonto final: " + monpag);
+            if (servicio == 1 || servicio == 2 || servicio == 3)
+            {
+                if (edad > 60)
+                    desc = pagmen - (pagmen + incre);
+                monpag = pagmen + incre - desc;
+                Console.WriteLine("incremento: " + incre + "\nmonto final: " + monpag);
+            }
         }
     }
 }
